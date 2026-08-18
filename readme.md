@@ -125,6 +125,99 @@
 
 因此，Docs Platform 不是简单地“读取 Registry 后渲染页面”，而是同时解析 Registry、Docs Context 和验证证据。只有身份匹配且验证通过的 Context，才能进入 stable/latest。读者行为和支持反馈再通过 GA4 等渠道回流，推动下一轮文档、产品和工程改进。
 
+
+## Docs Platform Repo 目录
+
+下面是一份帮助读者建立宏观认知的示意目录。它不要求所有项目完全照搬，但应该能看出：页面、示例、版本上下文、Registry 和验证流程属于同一个文档产品。
+
+~~~text
+cronos-docs/
+├── docs/                              # 页面源文件
+│   ├── sdk1/
+│   │   ├── quickstarts/
+│   │   ├── guides/
+│   │   └── reference/
+│   ├── sdk2/
+│   │   ├── quickstarts/
+│   │   ├── guides/
+│   │   └── reference/
+│   ├── cli/
+│   │   ├── quickstarts/
+│   │   ├── guides/
+│   │   └── reference/
+│   ├── combined/                      # SDK1 + SDK2 + CLI
+│   │   ├── quickstarts/
+│   │   └── guides/
+│   └── resources/                     # 网络、合约、迁移和运维
+│
+├── examples/                          # 可运行的 Example Repo 或固定 checkout
+│   ├── sdk1/
+│   │   ├── read-balance/
+│   │   └── deploy-contract/
+│   ├── sdk2/
+│   │   └── read-balance/
+│   ├── cli/
+│   │   └── deploy-contract/
+│   └── combined/                      # 预先验证的组合式 Example
+│       └── deploy-and-query/
+│
+├── docs-contexts/                     # 页面族与版本绑定
+│   ├── sdk1/
+│   ├── sdk2/
+│   ├── cli/
+│   └── combined/
+│
+├── registries/                        # 公链及周边服务事实
+│   ├── networks.yaml
+│   ├── contracts.yaml
+│   ├── services.yaml
+│   └── compatibility.yaml
+│
+├── schemas/                           # 元数据和构建输入的结构约束
+│   ├── front-matter.schema.json
+│   ├── docs-context.schema.json
+│   ├── registry.schema.json
+│   └── snippet-manifest.schema.json
+│
+├── scripts/                           # 构建和验证入口
+│   ├── prepare-docs.ts                # 注入 Registry 和 Example 代码
+│   ├── generate-reference.ts          # 生成 SDK / CLI / API Reference
+│   ├── validate-registry.ts
+│   └── run-examples.ts
+│
+├── src/                               # Docusaurus 自定义能力
+│   ├── components/
+│   │   ├── CodeFromExample/
+│   │   ├── VersionSelector/
+│   │   └── Analytics/
+│   └── theme/
+│
+├── static/
+│   ├── llm.txt                        # Agent 入口索引
+│   └── llms-full.txt                  # 可选的完整内容索引
+│
+├── validation-artifacts/              # CI 生成的验证证据
+│   ├── examples/
+│   ├── registry/
+│   └── builds/
+│
+├── .generated-docs/                   # 构建临时目录，不作为手工内容
+├── docusaurus.config.ts
+├── sidebars.ts
+├── package.json
+└── .github/workflows/docs-build.yml   # 发布触发和整体构建
+~~~
+
+读者可以用四个问题快速理解这个仓库：
+
+- 去 `docs/` 看“用户最终阅读什么”；
+- 去 `examples/` 看“页面中的代码从哪里来、能否运行”；
+- 去 `docs-contexts/` 看“这个页面使用哪个版本组合”；
+- 去 `registries/`、`validation-artifacts/` 和 workflow 看“事实从哪里来、如何被验证”。
+
+如果 Example Repo 由独立 GitHub 仓库维护，`examples/` 也可以改成 manifest、submodule 或构建时 checkout 的目录；关键不是物理位置，而是每个 Example 必须固定到 commit，并由 Docs Context 明确引用。
+
+
 ## 一、先确定四类对象
 
 开始写页面前，先把下面四类对象分开：
