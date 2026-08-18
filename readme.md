@@ -76,10 +76,11 @@
                                │ pages, code, context, search
 ┌──────────────────────────────┴───────────────────────────────┐
 │                        DOCS PLATFORM                         │
-│ page source + Context + Validation Artifact                  │
-│ Docusaurus / MDX / Search / GA4 / Version UI                 │
 │ Version-aware · Executable · Verifiable · Observable         │
 │ Evidence-backed · Agent-ready                                │
+│                                                              │
+│ page source + Context + Validation Artifact                  │
+│ Docusaurus / MDX / Search / GA4 / Version UI                 │
 └──────────────────────────────▲───────────────────────────────┘
                                │ validated, versioned output
 ┌──────────────────────────────┴───────────────────────────────┐
