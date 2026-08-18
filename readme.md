@@ -1,6 +1,11 @@
 # Web3 Documentation Engineering Guide：从版本发布到可验证文档的实操流程
 
-本文针对同时维护 SDK1、SDK2 和 CLI 的公链团队；三者独立发布，breaking release 不同步。目标不是一次建成复杂平台，而是保证：
+文档平台工程化升级的意义，不是把文档网站重新装修一遍，而是把 Developer Docs 打造成开发者生态的基础设施：它连接权威链上事实、正式软件版本、可运行的示例和收集真实的开发者指标，让文档能够持续证明“当前展示的内容确实可用”。
+  * 对开发者来说，这是更可靠、更容易成功的构建入口；
+  * 对DevRel团队来说，这是可维护、可观测、可持续发布的工程系统；
+  * 对 AI Agent 来说，这是带有版本、来源和验证边界的可信知识接口。
+
+为了方便解说，本文假设针对同时维护 SDK1、SDK2 和 CLI 的公链团队；三者独立发布，breaking release 不同步。目标不是一次建成复杂平台，而是保证：
 
 > 开发者看到的页面、代码、组件版本、Example Repo 和网络事实，属于同一个可复现且已经验证的上下文。
 
@@ -143,7 +148,7 @@ CI 生成的 **Validation Artifact** 只保存验证结果，不反过来修改 
 
 文档只是这个跨职能闭环的一部分；Developer Education、Product Experience、Engineering Reliability、Security Readiness 和 Ecosystem Opportunities 都会影响 Builder 是否成功。下面的页面族应优先覆盖最重要、最容易卡住的任务。
 
-不要先按 SDK、CLI、网络复制网站目录。先列出开发者要完成的任务：
+先列出开发者要完成的任务：
 
 - SDK1 独立 Quick Start；
 - SDK2 独立 Quick Start；
