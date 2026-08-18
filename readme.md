@@ -6,6 +6,67 @@
 
 ## 整体架构
 
+### Overview版:
+
+~~~text
+                                      ┌───────────────────────────────────────────┐
+                                      │                 READERS                   │
+                                      │                                           │
+                                      │  🤖 AI Agents                             │
+                                      │  👨‍💻 Developers / Validators              │
+                                      │  👤 Common Users                          │
+                                      │  🧠 DevRel Knowledge Base                │
+                                      │                                           │
+                                      └─────────────────────▲─────────────────────┘
+                                                            │
+                                                            │
+                                      ┌─────────────────────┴─────────────────────┐
+                                      │              DOCS PLATFORM               │
+                                      │                                           │
+                                      │  Version-aware      🤖 Agent-ready        │
+                                      │  Executable         🔍 Observable         │
+                                      │  Trustable          🔄 Verifiable        │
+                                      │                                           │
+                                      │  ┌─────────────────────────────────────┐  │
+                                      │  │  Docusaurus / MDX / Search /        │  │
+                                      │  │  Analytics / CI / Validation /       │  │
+                                      │  │  Version & Compatibility UI         │  │
+                                      │  └─────────────────────────────────────┘  │
+                                      └─────────────────────▲─────────────────────┘
+                                                            │
+                                                            │
+                                      ┌─────────────────────┴─────────────────────┐
+                                      │             METADATA REGISTRY             │
+                                      │                                           │
+                                      │  Networks       Components / Versions     │
+                                      │  Chain IDs      Compatibility Matrix      │
+                                      │  RPC Endpoints  Contract Addresses        │
+                                      │  Explorer URLs  SDK / CLI / Node Versions │
+                                      │  API Schemas    Documentation Metadata    │
+                                      │  Source Refs    Validation Rules          │
+                                      └─────────────────────▲─────────────────────┘
+                                                            │
+                                                            │
+                                      ┌─────────────────────┴─────────────────────┐
+                                      │              SOURCE OF TRUTH              │
+                                      │                                           │
+                                      │  ⛓ Chain / Network State                 │
+                                      │  🔎 Explorer                              │
+                                      │  📜 Official Contracts / Registry        │
+                                      │  📦 SDKs                                  │
+                                      │  ⚙️ Node Binary / Configuration          │
+                                      │  🌐 RPC / REST / GraphQL / gRPC APIs     │
+                                      │  🖥 CLI Definitions                       │
+                                      │  📐 Protocol Specifications              │
+                                      │  🐙 Source Code / Schemas                │
+                                      └───────────────────────────────────────────┘
+~~~
+
+
+
+
+### 细节版：
+
 ~~~text
 ┌──────────────────────────────────────────────────────────────┐
 │ READERS / CONSUMERS                                          │
