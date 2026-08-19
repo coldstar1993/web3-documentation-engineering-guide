@@ -67,7 +67,7 @@ Network/Bridge RPC/API:
 - **Metadata Registry** 管理 Network、Chain ID、RPC、Contract Address 等跨页面复用的权威事实；
 - **Docs Context** 声明某个页面所依赖的 Croxosd、CLI、SDK、Example commit 和 Registry release。
 
-因此，我要解决的不只是“如何写文档”，而是如何降低文档事实信息的维护成本和出错概率。
+因此，**我要解决的不只是“如何写文档”，而是如何降低文档事实信息的维护成本和出错概率。**
 
 ## 问题二：文档中的实操案例经常过时
 
@@ -94,7 +94,7 @@ Network/Bridge RPC/API:
 
 如果测试失败，团队应该在开发者遇到问题之前收到反馈。
 
-换句话说，过去是开发者帮助我们发现 Docs 已经失效；我希望以后由自动化测试先帮助我们发现。
+换句话说，**过去是开发者帮助我们发现 Docs 已经失效；我希望以后由自动化测试先帮助我们发现。**
 
 ### 不把整套 Docs 绑定到单一版本
 
